@@ -33,21 +33,31 @@
             android:id="@+id/imageView"
             android:layout_width="wrap_content"
             android:layout_height="275dp"
-            android:layout_marginTop="40dp"
-            android:layout_marginBottom="20dp"
+            android:layout_marginTop="30dp"
             android:scaleType="fitStart"
             app:srcCompat="@drawable/house" />
 
         <LinearLayout
             android:id="@+id/linearLayout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:background="#222222"
             android:orientation="vertical"
             android:paddingLeft="50dp"
-            android:paddingTop="50dp"
+            android:paddingTop="40dp"
             android:paddingRight="50dp"
             android:paddingBottom="50dp">
+
+            <TextView
+                android:id="@+id/textView5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="30dp"
+                android:text="Se connecter"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/txtLogin"
@@ -89,11 +99,12 @@
             <TextView
                 android:id="@+id/textView2"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
                 android:text="Pas encore de compte ?"
                 android:textAlignment="center"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                android:textSize="16sp" />
 
             <Button
                 android:id="@+id/btnToRegister"
