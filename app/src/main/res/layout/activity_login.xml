@@ -111,6 +111,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/primary"
+                android:onClick="goToRegister"
                 android:text="Créer un compte"
                 android:textSize="16sp" />
 
