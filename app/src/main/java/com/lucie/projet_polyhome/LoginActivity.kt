@@ -32,6 +32,9 @@ class LoginActivity : AppCompatActivity() {
     private fun loginSuccess(responseCode: Int, token: String?)
     {
         if(responseCode == 200){
+            val intent = Intent(this, DevicesActivity::class.java);
+            intent.putExtra("token_login","token");
+            startActivity(intent);
         }
     }
 }
