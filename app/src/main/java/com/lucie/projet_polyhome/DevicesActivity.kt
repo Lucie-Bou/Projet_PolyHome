@@ -1,14 +1,29 @@
 package com.lucie.projet_polyhome
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class DevicesActivity : AppCompatActivity() {
+
+    private val token = intent.getStringExtra("token_login")
+    private var houseId: Int = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_devices)
+
+        getHouse()
+    }
+
+    private fun getHouse()
+    {
+        Api().get<HouseResponse>("https://polyhome.lesmoulinsdudev.com/api/houses", ::getHouseSuccess, token)
+    }
+
+    private fun getHouseSuccess(responseCode: Int, response: HouseResponse?)
+    {
+        if(responseCode == 200){
+            if(response != null) houseId = response.houseId
+        }
     }
 }
