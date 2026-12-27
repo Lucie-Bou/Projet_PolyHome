@@ -26,14 +26,14 @@ class LoginActivity : AppCompatActivity() {
         val passwordValue = passwordField.text.toString()
         val auth = LoginData(loginValue, passwordValue)
 
-        Api().post<LoginData, String?>("https://polyhome.lesmoulinsdudev.com/api/users/auth", auth, ::loginSuccess)
+        Api().post<LoginData, LoginResponse>("https://polyhome.lesmoulinsdudev.com/api/users/auth", auth, ::loginSuccess)
     }
 
-    private fun loginSuccess(responseCode: Int, token: String?)
+    private fun loginSuccess(responseCode: Int, response: LoginResponse?)
     {
         if(responseCode == 200){
             val intent = Intent(this, DevicesActivity::class.java);
-            intent.putExtra("token_login","token");
+            intent.putExtra("token_login",response?.token);
             startActivity(intent);
         }
     }
