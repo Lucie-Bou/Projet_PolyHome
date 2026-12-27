@@ -23,7 +23,22 @@ class DevicesActivity : AppCompatActivity() {
     private fun getHouseSuccess(responseCode: Int, response: HouseResponse?)
     {
         if(responseCode == 200){
-            if(response != null) houseId = response.houseId
+            if(response != null){
+                houseId = response.houseId
+                getDevices()
+            }
+        }
+    }
+
+    private fun getDevices()
+    {
+        Api().get<DevicesResponse>("https://polyhome.lesmoulinsdudev.com/api/houses/$houseId/devices", ::getDevicesSuccess, token)
+    }
+
+    private fun getDevicesSuccess(responseCode: Int, response: DevicesResponse?)
+    {
+        if(responseCode == 200){
+
         }
     }
 }
