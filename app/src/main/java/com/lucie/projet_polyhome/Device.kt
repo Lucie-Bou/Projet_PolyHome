@@ -1,9 +1,9 @@
 package com.lucie.projet_polyhome
 
 data class Device(
-    val id: Int,
+    val id: String,
     val type: String,
-    val availableCommands: Array<String>,
+    val availableCommands: List<String>,
     val opening: Int?,
     val openingMode: Int?,
     val power: Int?
