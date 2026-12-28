@@ -1,6 +1,7 @@
 package com.lucie.projet_polyhome
 
 import android.os.Bundle
+import android.widget.ListView
 import androidx.appcompat.app.AppCompatActivity
 
 class DevicesActivity : AppCompatActivity() {
@@ -22,11 +23,9 @@ class DevicesActivity : AppCompatActivity() {
 
     private fun getHouseSuccess(responseCode: Int, response: HouseResponse?)
     {
-        if(responseCode == 200){
-            if(response != null){
-                houseId = response.houseId
-                getDevices()
-            }
+        if(responseCode == 200 && response != null){
+            houseId = response.houseId
+            getDevices()
         }
     }
 
@@ -37,8 +36,9 @@ class DevicesActivity : AppCompatActivity() {
 
     private fun getDevicesSuccess(responseCode: Int, response: DevicesResponse?)
     {
-        if(responseCode == 200){
-
+        if(responseCode == 200 && response != null){
+            val listView = findViewById<ListView>(R.id.lstDevices)
+            listView.adapter = DevicesAdapter(this, response.devices!!)
         }
     }
 }
