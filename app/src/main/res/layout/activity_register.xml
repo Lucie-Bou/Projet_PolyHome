@@ -4,6 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bleu"
+    android:fitsSystemWindows="true"
     tools:context=".RegisterActivity">
 
     <LinearLayout
@@ -85,7 +87,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="30dp"
-                android:backgroundTint="@color/primary"
+                android:backgroundTint="@color/bleu"
                 android:onClick="register"
                 android:text="Enregister"
                 android:textSize="16sp" />
@@ -104,7 +106,7 @@
                 android:id="@+id/btnBackToLogin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/primary"
+                android:backgroundTint="@color/bleu"
                 android:onClick="goToLogin"
                 android:text="Retour"
                 android:textSize="16sp" />
