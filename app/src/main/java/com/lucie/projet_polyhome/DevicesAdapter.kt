@@ -16,7 +16,7 @@ class DevicesAdapter(
         context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 
     override fun getItemId(position: Int): Long {
-        return dataSource[position].id.toLong()
+        return position.toLong()
     }
 
     override fun getItem(position: Int): Device {
@@ -30,7 +30,7 @@ class DevicesAdapter(
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View? {
         val rowView = inflater.inflate(R.layout.device_list_item, parent, false)
         val idField = rowView.findViewById<TextView>(R.id.lblId)
-        idField.text = getItemId(position).toString()
+        idField.text = getItem(position).id
         val typeField = rowView.findViewById<TextView>(R.id.lblType)
         typeField.text = getItem(position).type
         return rowView
