@@ -5,4 +5,5 @@
     <color name="primary">#292F42</color>
     <color name="secondary">#1E2331</color>
     <color name="bleu">#0F1A3E</color>
+    <color name="bleu_clair">#363F57</color>
 </resources>
